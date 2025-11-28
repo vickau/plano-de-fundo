@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Personalizador de Página</title>
+    <style>
+        /* CSS para Estilização */
+        body {
+            font-family: 'Inter', sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            min-height: 100vh;
+            margin: 0;
+            background-color: #f0f0f0; /* Cor de fundo padrão */
+            transition: background-color 0.5s ease; /* Transição suave */
+            padding: 20px;
+        }
+
+        .container {
+            background-color: #ffffff;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.15);
+            width: 100%;
+            max-width: 450px;
+            margin-top: 50px;
+        }
+
+        h1 {
+            text-align: center;
+            color: #2c3e50;
+            margin-bottom: 25px;
+            font-size: 1.8em;
+        }
+
+        label {
+            display: block;
+            margin-top: 15px;
+            margin-bottom: 5px;
+            font-weight: 600;
+            color: #34495e;
+        }
+
+        input[type="text"], input[type="date"] {
+            width: 100%;
+            padding: 12px;
+            margin-bottom: 15px;
+            border: 1px solid #bdc3c7;
+            border-radius: 8px;
+            box-sizing: border-box;
+            transition: border-color 0.3s;
+        }
+
+        input[type="text"]:focus, input[type="date"]:focus {
+            border-color: #3498db;
+            outline: none;
+        }
+
+        h2 {
+            margin-top: 25px;
+            margin-bottom: 15px;
+            color: #2c3e50;
+            font-size: 1.3em;
+            border-bottom: 2px solid #ecf0f1;
+            padding-bottom: 5px;
+        }
+
+        .color-options {
+            display: flex;
+            justify-content: space-between;
+            gap: 10px;
+            margin-bottom: 30px;
+        }
+
+        .color-btn {
+            flex-grow: 1;
+            padding: 12px 5px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+            color: #333;
+            transition: all 0.3s ease;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .color-btn:hover {
+            opacity: 0.9;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+        }
+
+        /* Cores específicas */
+        .color-options button:nth-child(1) { background-color: #ecf0f1; } /* Cinza Claro (Padrão) */
+        .color-options button:nth-child(2) { background-color: #d1ffc9; } /* Verde Pastel */
+        .color-options button:nth-child(3) { background-color: #c9e9ff; } /* Azul Bebê */
+        .color-options button:nth-child(4) { background-color: #ffc9c9; } /* Vermelho Suave */
+        
+        .saudacao {
+            margin-top: 30px;
+            padding: 20px;
+            border: 2px solid #3498db;
+            border-radius: 8px;
+            text-align: center;
+            font-size: 1.15em;
+            color: #2980b9;
+            background-color: #eaf6ff;
+            min-height: 20px;
+            font-style: italic;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Personalize a Sua Página</h1>
+
+        <!-- Campos de Entrada -->
+        <label for="nome">Seu Nome:</label>
+        <input type="text" id="nome" placeholder="Ex: João Silva">
+
+        <label for="data">Data de Hoje:</label>
+        <input type="date" id="data">
+
+        <!-- Opções de Cores -->
+        <h2>Mudar Cor de Fundo:</h2>
+        <div class="color-options">
+            <button class="color-btn" data-color="#f0f0f0">Claro (Padrão)</button>
+            <button class="color-btn" data-color="#c6e0b4">Verde Suave</button>
+            <button class="color-btn" data-color="#b4d7e0">Azul Claro</button>
+            <button class="color-btn" data-color="#f5c7c7">Rosa Pastel</button>
+        </div>
+
+        <!-- Output da Saudação -->
+        <p class="saudacao" id="saudacao-output">Preencha seu nome e data para uma saudação personalizada!</p>
+    </div>
+
+    <script>
+        // JavaScript para Funcionalidade
+        document.addEventListener('DOMContentLoaded', () => {
+            const body = document.body;
+            const nomeInput = document.getElementById('nome');
+            const dataInput = document.getElementById('data');
+            const saudacaoOutput = document.getElementById('saudacao-output');
+            const colorButtons = document.querySelectorAll('.color-btn');
+
+            // --- 1. Lógica para Atualizar a Saudação ---
+            const updateSaudacao = () => {
+                const nome = nomeInput.value.trim();
+                const dataStr = dataInput.value;
+
+                if (nome && dataStr) {
+                    try {
+                        const dataObj = new Date(dataStr + 'T00:00:00'); // Adiciona T00:00:00 para evitar problemas de fuso horário
+                        const dataFormatada = dataObj.toLocaleDateString('pt-BR', {
+                            year: 'numeric',
+                            month: 'long',
+                            day: 'numeric'
+                        });
+
+                        saudacaoOutput.textContent = `Olá, ${nome}! A data selecionada é ${dataFormatada}. Divirta-se personalizando a cor!`;
+                    } catch (e) {
+                         saudacaoOutput.textContent = `Olá, ${nome}. Houve um erro com o formato da data.`;
+                    }
+                } else if (nome) {
+                    saudacaoOutput.textContent = `Olá, ${nome}! Por favor, selecione uma data.`;
+                } else if (dataStr) {
+                    saudacaoOutput.textContent = `Uma data foi selecionada. Por favor, digite seu nome.`;
+                } else {
+                    saudacaoOutput.textContent = 'Preencha seu nome e data para uma saudação personalizada!';
+                }
+            };
+
+            // Adiciona listeners para atualizar a saudação em tempo real
+            nomeInput.addEventListener('input', updateSaudacao);
+            dataInput.addEventListener('change', updateSaudacao);
+            
+            // Define a data atual como padrão no campo (opcional)
+            const today = new Date().toISOString().split('T')[0];
+            dataInput.value = today;
+            updateSaudacao(); // Chama ao carregar para mostrar a saudação inicial
+
+            // --- 2. Lógica para Mudar a Cor de Fundo ---
+            colorButtons.forEach(button => {
+                button.addEventListener('click', () => {
+                    // Pega o valor da cor do atributo data-color
+                    const selectedColor = button.getAttribute('data-color');
+                    
+                    // Aplica a cor de fundo ao <body>
+                    body.style.backgroundColor = selectedColor;
+                });
+            });
+        });
+    </script>
+</body>
+</html>
